@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bassel Nubiaa – Odoo Consultant &amp; Developer</title>
+<meta name="description" content="Functional and technical Odoo consultant with 16 implementations in construction, manufacturing and trading. Custom Odoo 17 and 18 modules, tested.">
+<link rel="canonical" href="https://bassel-nubiaa.github.io/">
+<meta name="theme-color" content="#1D3B3A">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+
+<!-- Link previews (LinkedIn, WhatsApp, X) -->
+<meta property="og:type" content="profile">
+<meta property="og:title" content="Bassel Nubiaa – Odoo Consultant &amp; Developer">
+<meta property="og:description" content="I turn business processes into systems that run themselves. 16 Odoo implementations, custom Odoo 17 and 18 modules.">
+<meta property="og:url" content="https://bassel-nubiaa.github.io/">
+<meta property="og:image" content="https://bassel-nubiaa.github.io/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Bassel Nubiaa, Odoo Consultant and Developer">
+<meta property="profile:first_name" content="Bassel">
+<meta property="profile:last_name" content="Nubiaa">
+<meta name="twitter:card" content="summary_large_image">
+
+<!-- Structured data: a profile page about one person -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ProfilePage",
+  "url": "https://bassel-nubiaa.github.io/",
+  "dateModified": "2026-11-13",
+  "mainEntity": {
+    "@type": "Person",
+    "@id": "https://bassel-nubiaa.github.io/#person",
+    "name": "Bassel Nubiaa",
+    "jobTitle": "Odoo Consultant & Developer",
+    "description": "Functional and technical Odoo consultant and developer. Computer Engineering and Automatic Control graduate.",
+    "url": "https://bassel-nubiaa.github.io/",
+    "sameAs": [
+      "https://www.linkedin.com/in/bassel-nubiaa/",
+      "https://github.com/Bassel-Nubiaa"
+    ],
+    "knowsAbout": [
+      "Odoo", "Odoo implementation", "Odoo development", "Odoo 17", "Odoo 18",
+      "Python", "ERP", "Project costing", "Analytic accounting", "Inventory", "Dropshipping"
+    ]
+  }
+}
+</script>
+
+<link rel="preload" href="assets/fonts/jakarta-extrabold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/jakarta-regular.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+/* ---------- Fonts (self-hosted, Latin subset) ---------- */
+@font-face { font-family: "Jakarta"; src: url("assets/fonts/jakarta-regular.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Jakarta"; src: url("assets/fonts/jakarta-medium.woff2") format("woff2"); font-weight: 500; font-display: swap; }
+@font-face { font-family: "Jakarta"; src: url("assets/fonts/jakarta-extrabold.woff2") format("woff2"); font-weight: 800; font-display: swap; }
+@font-face { font-family: "JetBrains"; src: url("assets/fonts/jetbrains-mono.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+
+/* ---------- Brand tokens ---------- */
+:root {
+  --deep: #1D3B3A; --teal: #22706A; --amber: #E9A23B; --sand: #FAF6EF;
+  --mint: #DCEDE8; --peach: #F7E6CF; --muted: #3E504E; --muted-dark: #D5E3DF;
+  --line: #F1EBE0; --ring: #27504E; --white: #FFFFFF;
+  --sans: "Jakarta", system-ui, sans-serif; --mono: "JetBrains", ui-monospace, monospace;
+  --radius: 16px; --ease: cubic-bezier(.22, 1, .36, 1);
+}
+
+/* ---------- Base ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; font-family: var(--sans); font-size: 19px; line-height: 1.65; color: var(--deep); background: var(--sand); -webkit-font-smoothing: antialiased; }
+img, svg { display: block; }
+a { color: var(--teal); text-underline-offset: 3px; }
+a:hover { color: var(--deep); }
+:focus-visible { outline: 3px solid var(--amber); outline-offset: 3px; border-radius: 6px; }
+h1, h2, h3 { line-height: 1.15; letter-spacing: -.02em; margin: 0; }
+h2 { font-size: clamp(32px, 4.6vw, 50px); font-weight: 800; }
+h3 { font-size: 24px; font-weight: 800; }
+p { margin: 0 0 1em; }
+.wrap { width: min(1200px, 100% - 48px); margin-inline: auto; }
+.kicker { font-family: var(--mono); font-size: 14px; letter-spacing: .14em; text-transform: uppercase; color: var(--teal); display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
+.lead { font-size: 22px; color: var(--muted); max-width: 860px; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+section { padding: 72px 0; }
+.mark { width: 22px; height: 22px; flex: none; }
+/* Loop motion: the hero ring turns slowly; small marks make one turn, then rest */
+.hero .ring { animation: loop-turn 10s linear infinite; }
+@keyframes loop-turn { to { rotate: 360deg; } }
+.mark.turn { animation: loop-once 1.1s var(--ease) both; }
+.kicker:hover .mark, .brand:hover .mark, footer:hover .mark { animation: loop-once 1.1s var(--ease); }
+@keyframes loop-once { from { rotate: 0deg; } to { rotate: 360deg; } }
+
+/* ---------- Buttons and chips ---------- */
+.btn { display: inline-flex; align-items: center; gap: 8px; font: 500 17px var(--sans); padding: 14px 24px; border-radius: 999px; border: 1.5px solid currentColor; text-decoration: none; cursor: pointer; background: none; color: inherit; transition: transform .2s var(--ease), background .2s; }
+.btn:hover { transform: translateY(-2px); }
+.btn-amber { background: var(--amber); border-color: var(--amber); color: var(--deep); }
+.btn-amber:hover { color: var(--deep); background: #f0b257; }
+.chip { font: 500 15px var(--sans); padding: 7px 16px; border-radius: 999px; background: var(--mint); color: var(--deep); }
+.chip-dark { background: transparent; border: 1px solid #4d7470; color: var(--muted-dark); }
+
+/* ---------- Top bar ---------- */
+.topbar { position: fixed; inset: 0 0 auto; z-index: 20; background: rgba(250, 246, 239, .92); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); transform: translateY(-100%); transition: transform .35s var(--ease); }
+.topbar.show { transform: none; }
+.topbar .wrap { display: flex; align-items: center; justify-content: space-between; height: 58px; }
+.topbar a { text-decoration: none; color: var(--deep); font-weight: 500; font-size: 16px; }
+.topbar nav { display: flex; gap: 22px; }
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 800 !important; }
+
+/* ---------- Hero ---------- */
+.hero { background: var(--deep); color: var(--sand); padding: 104px 0 88px; position: relative; overflow: hidden; }
+.hero .ring { position: absolute; right: -180px; bottom: -220px; width: 620px; height: 620px; color: var(--ring); }
+.hero .kicker { color: var(--amber); }
+.hero h1 { font-size: 21px; font-weight: 500; color: var(--muted-dark); letter-spacing: 0; margin-bottom: 18px; }
+.hero h1 strong { color: var(--sand); font-weight: 800; }
+.headline { font-size: clamp(40px, 7vw, 80px); font-weight: 800; line-height: 1.05; letter-spacing: -.03em; max-width: 950px; margin: 0 0 22px; }
+.headline em { font-style: normal; color: var(--amber); }
+/* Typing effect: the real text keeps its place (and stays readable for search engines and
+   screen readers) while a copy is typed over it, letter by letter, with a blinking caret. */
+.headline { position: relative; }
+.headline.typing .full, .headline.typing .full em { color: transparent; }
+.headline .typed { position: absolute; inset: 0; }
+.caret { display: inline-block; width: .07em; height: .82em; margin-left: .05em; background: var(--amber); vertical-align: -.06em; animation: blink 1s steps(1) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+.role { font-family: var(--mono); font-size: 15px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted-dark); margin-bottom: 30px; }
+.chips { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 38px; }
+.actions { display: flex; flex-wrap: wrap; gap: 14px; }
+.hero .btn:not(.btn-amber) { color: var(--sand); }
+
+/* ---------- About ---------- */
+.about .grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: 56px; align-items: start; margin-top: 18px; }
+.facts { display: grid; gap: 12px; }
+.fact { background: var(--white); border-radius: 14px; padding: 18px 20px; display: flex; gap: 14px; align-items: baseline; }
+.fact b { font-size: 36px; font-weight: 800; color: var(--teal); min-width: 64px; }
+.fact span { color: var(--muted); font-size: 17px; }
+
+/* ---------- Calculator ---------- */
+.calc { background: var(--white); border-radius: var(--radius); padding: 32px; margin-top: 34px; }
+.calc label { font-weight: 500; display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+.calc input[type=range] { flex: 1; min-width: 200px; accent-color: var(--teal); height: 28px; }
+.calc output { font-weight: 800; font-size: 22px; color: var(--teal); min-width: 28px; }
+.cols { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 26px; }
+.col { border-radius: 14px; padding: 24px; }
+.col-manual { background: var(--sand); }
+.col-auto { background: var(--deep); color: var(--sand); }
+.col .count { font-size: 44px; font-weight: 800; line-height: 1; }
+.col .count small { font-size: 17px; font-weight: 500; margin-left: 6px; }
+.col-auto .count { color: var(--amber); }
+.col ul { list-style: none; padding: 0; margin: 18px 0 0; display: grid; gap: 8px; font-size: 17px; }
+.col li { display: flex; gap: 10px; align-items: flex-start; }
+.col li::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--teal); margin-top: 8px; flex: none; }
+.col-auto li::before { background: var(--amber); }
+.col-auto .btn { margin-top: 20px; }
+.result { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; min-height: 8px; }
+.result span { font: 14px var(--mono); padding: 5px 10px; border-radius: 8px; background: #27504E; color: var(--sand); opacity: 0; transform: translateY(8px); animation: rise .5s var(--ease) forwards; }
+.result p { width: 100%; margin: 8px 0 0; color: var(--muted-dark); font-size: 17px; }
+@keyframes rise { to { opacity: 1; transform: none; } }
+
+/* ---------- Projects ---------- */
+.projects { background: var(--white); }
+.project { border: 1px solid var(--line); border-radius: var(--radius); padding: 32px; margin-top: 28px; background: var(--sand); }
+.project-head { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; align-items: baseline; margin-bottom: 16px; }
+.tag { font: 14px var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--teal); }
+.tabs { display: flex; gap: 6px; flex-wrap: wrap; margin: 18px 0 14px; }
+.tabs button { font: 500 16px var(--sans); border: 0; border-radius: 999px; padding: 8px 16px; background: var(--mint); color: var(--deep); cursor: pointer; }
+.tabs button[aria-selected=true] { background: var(--deep); color: var(--sand); }
+.panel { max-width: 920px; color: var(--muted); }
+.panel ul { padding-left: 20px; margin: 0; }
+.stats { display: flex; flex-wrap: wrap; gap: 10px; margin: 16px 0 0; }
+.links { display: flex; flex-wrap: wrap; gap: 18px; margin-top: 18px; font-weight: 500; }
+code { font: 16px var(--mono); background: var(--mint); color: var(--teal); padding: 2px 6px; border-radius: 6px; }
+
+/* ---------- Netting simulator ---------- */
+.sim { background: var(--white); border-radius: 14px; padding: 24px; margin-top: 22px; }
+.sim-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.sim h4 { margin: 0 0 12px; font-size: 19px; }
+.field { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; font-size: 17px; }
+.field input[type=number] { width: 120px; font: 500 17px var(--sans); padding: 8px 10px; border: 1.5px solid var(--mint); border-radius: 10px; color: var(--deep); background: var(--sand); }
+.field input[type=checkbox] { width: 18px; height: 18px; accent-color: var(--teal); }
+.entry { width: 100%; border-collapse: collapse; font-size: 16px; }
+.entry th { font: 13px var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--teal); background: var(--mint); text-align: left; padding: 8px 10px; }
+.entry td { padding: 8px 10px; border-bottom: 1px solid var(--line); }
+.entry td.n { text-align: right; font-variant-numeric: tabular-nums; }
+.status { margin-top: 12px; font-size: 16px; color: var(--muted); }
+details { margin-top: 16px; }
+summary { cursor: pointer; font-weight: 500; color: var(--teal); }
+pre { background: var(--deep); color: #EAF2EF; font: 15px/1.6 var(--mono); padding: 18px; border-radius: 12px; overflow-x: auto; margin: 12px 0 0; }
+pre .k { color: #6FC3B5; } pre .s { color: #BFE3D8; } pre .c { color: #7FA39D; font-style: italic; }
+
+/* ---------- Coming soon ---------- */
+.soon { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 28px; }
+.soon article { border: 1.5px dashed #cfdcd8; border-radius: 14px; padding: 22px; }
+.soon h3 { font-size: 21px; margin: 8px 0 8px; }
+.soon p { color: var(--muted); font-size: 17px; margin: 0; }
+
+/* ---------- How I work ---------- */
+.work { background: var(--deep); color: var(--sand); }
+.work .kicker { color: var(--amber); }
+.work .lead { color: var(--muted-dark); }
+.loop { display: grid; grid-template-columns: 380px 1fr; gap: 48px; align-items: center; margin-top: 36px; }
+.loop svg { width: 100%; height: auto; }
+.loop .stage { cursor: pointer; }
+.loop .stage circle { fill: #27504E; transition: fill .25s; }
+.loop .stage text { fill: var(--sand); font: 800 15px var(--sans); }
+.loop .stage.on circle { fill: var(--amber); }
+.loop .stage.on text { fill: var(--deep); }
+.stage-text h3 { color: var(--amber); margin-bottom: 10px; }
+.stage-text p { color: var(--muted-dark); font-size: 20px; }
+.stage-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 22px; }
+.stage-list h3 { color: var(--amber); font-size: 22px; margin-bottom: 6px; }
+.stage-list p { margin: 0; color: var(--muted-dark); }
+
+/* ---------- Closed Loop and contact ---------- */
+.series { display: grid; grid-template-columns: 1fr auto; gap: 32px; align-items: center; background: var(--peach); border-radius: var(--radius); padding: 36px; }
+.contact { text-align: center; }
+.contact .lead { margin: 14px auto 30px; }
+.contact .actions { justify-content: center; }
+.contact .btn { color: var(--deep); }
+.copy-link { margin-top: 18px; font-size: 16px; color: var(--muted); }
+.copy-link button { font: inherit; color: var(--teal); background: none; border: 0; padding: 0; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.copy-link button:hover { color: var(--deep); }
+.copied { display: block; height: 24px; margin-top: 8px; color: var(--teal); font-size: 16px; }
+footer { border-top: 1px solid var(--line); padding: 28px 0; font: 13px var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--teal); }
+footer .wrap { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+
+/* ---------- Scroll loop line (wide screens) ---------- */
+.scroll-loop { position: fixed; left: 18px; top: 50%; transform: translateY(-50%); width: 46px; height: 46px; z-index: 15; opacity: 0; transition: opacity .3s; pointer-events: none; }
+.scroll-loop.show { opacity: 1; }
+.scroll-loop .track { stroke: var(--mint); }
+.scroll-loop .draw { stroke: var(--teal); }
+.scroll-loop .dot { fill: var(--amber); transform-origin: 24px 24px; transform: scale(0); transition: transform .4s cubic-bezier(.34, 1.56, .64, 1); }
+.scroll-loop.closed .dot { transform: scale(1); }
+
+/* ---------- Reveal on scroll ---------- */
+.reveal { opacity: 0; transform: translateY(24px); transition: opacity .6s var(--ease), transform .6s var(--ease); }
+.reveal.in { opacity: 1; transform: none; }
+.no-js .reveal { opacity: 1; transform: none; }
+
+/* ---------- Justified paragraphs on wide screens ---------- */
+@media (min-width: 901px) {
+  .about p, .lead, .panel p, .series p {
+    text-align: justify;
+    hyphens: auto;
+    text-wrap: pretty;
+  }
+  .contact .lead { text-align: center; }
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 900px) {
+  body { font-size: 18px; }
+  .lead { font-size: 20px; }
+  section { padding: 56px 0; }
+  .about .grid, .loop, .sim-grid, .series { grid-template-columns: 1fr; gap: 28px; }
+  .loop svg { max-width: 300px; margin: 0 auto; }
+  .soon { grid-template-columns: 1fr; }
+  .topbar nav { gap: 14px; }
+  .topbar nav a:not(.keep) { display: none; }
+  .scroll-loop { display: none; }
+}
+@media (max-width: 640px) {
+  .cols { grid-template-columns: 1fr; }
+  .calc, .project { padding: 22px; }
+  .hero { padding: 96px 0 80px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+  .reveal { opacity: 1; transform: none; }
+  .result span { opacity: 1; transform: none; }
+}
+</style>
+</head>
+<body class="no-js">
+
+<!-- Brand mark, reused through <use> -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="loop" viewBox="0 0 48 48">
+    <path d="M38 24a14 14 0 1 1-4.1-9.9" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M34.5 6.5v8h-8" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="24" cy="24" r="4.5" fill="#E9A23B"/>
+  </symbol>
+</svg>
+
+<header class="topbar" id="topbar">
+  <div class="wrap">
+    <a class="brand" href="#top"><svg class="mark" style="color:var(--teal)" aria-hidden="true"><use href="#loop"/></svg>Bassel Nubiaa</a>
+    <nav aria-label="Sections">
+      <a href="#projects">Projects</a>
+      <a href="#work">How I work</a>
+      <a class="keep" href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<!-- Loop mark that draws itself as the page scrolls; closes at the end -->
+<svg class="scroll-loop" id="scrollLoop" viewBox="0 0 48 48" aria-hidden="true">
+  <path class="track" d="M38 24a14 14 0 1 1-4.1-9.9" fill="none" stroke-width="4" stroke-linecap="round"/>
+  <path class="draw" id="loopDraw" d="M38 24a14 14 0 1 1-4.1-9.9" fill="none" stroke-width="4" stroke-linecap="round"/>
+  <path class="draw" id="loopArrow" d="M34.5 6.5v8h-8" fill="none" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" opacity="0"/>
+  <circle class="dot" cx="24" cy="24" r="4.5"/>
+</svg>
+
+<main id="top">
+
+  <!-- ===== Hero ===== -->
+  <section class="hero">
+    <svg class="ring" viewBox="0 0 48 48" aria-hidden="true"><path d="M38 24a14 14 0 1 1-4.1-9.9" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M34.5 6.5v8h-8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="24" cy="24" r="4.5" fill="#E9A23B"/></svg>
+    <div class="wrap" style="position:relative">
+      <p class="kicker"><svg class="mark" style="color:var(--amber)" aria-hidden="true"><use href="#loop"/></svg>Odoo consultant · Developer · Control engineer</p>
+      <h1><strong>Bassel Nubiaa</strong>, Odoo Consultant &amp; Developer</h1>
+<p class="headline"><span class="full">I turn business processes into systems that<br><em>run themselves</em>.</span></p>
+      <p class="role">Functional &amp; technical · Odoo 17 &amp; 18</p>
+      <div class="chips">
+        <span class="chip">16 Odoo implementations</span>
+        <span class="chip">Construction · Manufacturing · Trading</span>
+        <span class="chip chip-dark">Open to remote and relocation</span>
+      </div>
+      <div class="actions">
+        <a class="btn btn-amber" href="#projects">See my Odoo projects</a>
+        <a class="btn" href="https://www.linkedin.com/in/bassel-nubiaa/" rel="me noopener" target="_blank">LinkedIn</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== About ===== -->
+  <section class="about" aria-labelledby="about-title">
+    <div class="wrap">
+      <p class="kicker">About</p>
+      <h2 id="about-title">Functional and technical Odoo consultant</h2>
+      <div class="grid">
+        <div class="reveal">
+          <p class="lead">I'm a Computer Engineering and Automatic Control graduate who implements and develops Odoo, from the first business workshop to custom modules in Python.</p>
+          <p>I've delivered 16 Odoo implementations for construction, manufacturing, trading and renewable energy companies in the UAE, Kuwait, Iraq and Congo. My specialty is <strong>Odoo project costing</strong>: estimates, bills of quantities, analytic accounting, and estimated against actual cost.</p>
+        </div>
+        <div class="facts reveal">
+          <div class="fact"><b>16</b><span>Odoo implementations, functional and technical</span></div>
+          <div class="fact"><b>4</b><span>countries: UAE, Kuwait, Iraq and Congo</span></div>
+          <div class="fact"><b>50</b><span>automated tests in my public Odoo 18 modules</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Manual vs one click ===== -->
+  <section aria-labelledby="calc-title" style="padding-top:0">
+    <div class="wrap">
+      <p class="kicker">From manual work to one click</p>
+      <h2 id="calc-title">One purchase, several customers</h2>
+      <p class="lead" style="margin-top:14px">Done by hand, splitting one purchase between customers means a sales order and a delivery for each of them, then a corrected receipt. With a custom Odoo module, it's one click.</p>
+
+      <div class="calc reveal">
+        <label for="customers">Customers sharing the purchase
+          <input type="range" id="customers" min="1" max="10" step="1" value="5">
+          <output id="customersOut" for="customers">5</output>
+        </label>
+        <div class="cols">
+          <div class="col col-manual">
+            <div class="count"><span id="manualCount">12</span><small>steps by hand</small></div>
+            <ul id="manualSteps">
+              <li>5 sales orders, typed one by one</li>
+              <li>5 deliveries, created and linked</li>
+              <li>Receipt quantity corrected by hand</li>
+              <li>Totals checked against the purchase</li>
+            </ul>
+          </div>
+          <div class="col col-auto">
+            <div class="count">2<small>steps with the module</small></div>
+            <ul>
+              <li id="allocStep">Allocate 5 rows on the purchase order</li>
+              <li>Generate customer orders</li>
+            </ul>
+            <button class="btn btn-amber" id="generate" type="button">Generate</button>
+            <div class="result" id="result" aria-live="polite"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Projects ===== -->
+  <section class="projects" id="projects" aria-labelledby="projects-title">
+    <div class="wrap">
+      <p class="kicker">Work</p>
+      <h2 id="projects-title">Odoo projects and custom modules</h2>
+      <p class="lead" style="margin-top:14px">Real implementations rebuilt as clean, tested Odoo modules. No changes to Odoo's core code.</p>
+
+      <!-- Gold Retail -->
+      <article class="project reveal" aria-labelledby="gold-title">
+        <div class="project-head">
+          <h3 id="gold-title">Gold Retail: Odoo 18 modules for multi-customer dropship and invoice netting</h3>
+          <span class="tag">Odoo 18 · Community &amp; Enterprise</span>
+        </div>
+        <div class="tabs" role="tablist" aria-label="Gold Retail details">
+          <button role="tab" aria-selected="true" aria-controls="gold-problem" id="gold-tab-1">The problem</button>
+          <button role="tab" aria-selected="false" aria-controls="gold-design" id="gold-tab-2">The design</button>
+          <button role="tab" aria-selected="false" aria-controls="gold-result" id="gold-tab-3">The result</button>
+        </div>
+        <div class="panel" role="tabpanel" id="gold-problem" aria-labelledby="gold-tab-1">
+          <p>A gold trading company in the UAE buys in bulk and resells parts of each purchase before it arrives. Many of its customers are also its suppliers, so invoices and bills for the same partner pile up on both sides.</p>
+        </div>
+        <div class="panel" role="tabpanel" id="gold-design" aria-labelledby="gold-tab-2">
+          <ul>
+            <li>Customer allocations on the confirmed purchase order generate one confirmed sales order and one dropship per customer and currency; the receipt keeps only the rest.</li>
+            <li>The standard Sales button is extended through <code>_get_sale_orders()</code> instead of redefining a field Odoo already has.</li>
+            <li>Confirming an invoice offers the partner's open bills; one netting entry settles them, oldest bill first.</li>
+          </ul>
+        </div>
+        <div class="panel" role="tabpanel" id="gold-result" aria-labelledby="gold-tab-3">
+          <div class="stats">
+            <span class="chip">2 public modules</span><span class="chip">50 automated tests</span><span class="chip">0 core changes</span>
+          </div>
+        </div>
+
+        <!-- Netting simulator: same rule as account_netting's _allocate() -->
+        <div class="sim" aria-labelledby="sim-title">
+          <h4 id="sim-title">Try the netting rule</h4>
+          <div class="sim-grid">
+            <div>
+              <div class="field"><label for="invoice">Customer invoice</label><input type="number" id="invoice" value="1000" min="0" step="10"></div>
+              <div class="field"><input type="checkbox" id="b1on" checked aria-label="Net bill dated 1 October"><label for="b1">Bill, 1 October</label><input type="number" id="b1" value="700" min="0" step="10"></div>
+              <div class="field"><input type="checkbox" id="b2on" checked aria-label="Net bill dated 15 October"><label for="b2">Bill, 15 October</label><input type="number" id="b2" value="500" min="0" step="10"></div>
+              <p class="status" id="simStatus" aria-live="polite">The 1 October bill is settled in full, 300 of the 15 October bill, and 200 stays open on it.</p>
+            </div>
+            <div>
+              <table class="entry" aria-describedby="sim-title">
+                <thead><tr><th>Netting entry</th><th>Debit</th><th>Credit</th></tr></thead>
+                <tbody id="entryRows">
+                  <tr><td>Receivable · customer</td><td class="n"></td><td class="n">1,000</td></tr>
+                  <tr><td>Payable · 1 October bill</td><td class="n">700</td><td class="n"></td></tr>
+                  <tr><td>Payable · 15 October bill</td><td class="n">300</td><td class="n"></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <details>
+            <summary>Show the Python</summary>
+<pre><code><span class="k">def</span> _allocate(self):
+    <span class="s">"""Spread the invoice's open amount over the bills, oldest first."""</span>
+    currency = self.company_currency_id
+    remaining = abs(self.invoice_id.amount_residual_signed)
+    allocations = []
+    <span class="k">for</span> line <span class="k">in</span> self.line_ids.filtered(<span class="s">"selected"</span>):
+        <span class="k">if</span> currency.is_zero(remaining):
+            <span class="k">break</span>
+        amount = min(remaining, abs(line.bill_id.amount_residual_signed))
+        <span class="k">if not</span> currency.is_zero(amount):
+            allocations.append((line.bill_id, amount))
+            remaining -= amount
+    <span class="k">return</span> allocations</code></pre>
+          </details>
+        </div>
+
+        <div class="links">
+          <a href="https://github.com/Bassel-Nubiaa/odoo-gold-retail" rel="noopener" target="_blank">Gold Retail source code on GitHub</a>
+          <a href="https://www.linkedin.com/in/bassel-nubiaa/recent-activity/all/" rel="noopener" target="_blank">Closed Loop episodes on LinkedIn</a>
+        </div>
+      </article>
+
+      <!-- Multi-Site Delivery -->
+      <article class="project reveal" aria-labelledby="msd-title">
+        <div class="project-head">
+          <h3 id="msd-title">Multi-Site Delivery: Odoo 17 modules for deliveries to land sites</h3>
+          <span class="tag">Odoo 17 · Community &amp; Enterprise</span>
+        </div>
+        <div class="tabs" role="tablist" aria-label="Multi-Site Delivery details">
+          <button role="tab" aria-selected="true" aria-controls="msd-problem" id="msd-tab-1">The problem</button>
+          <button role="tab" aria-selected="false" aria-controls="msd-design" id="msd-tab-2">The design</button>
+          <button role="tab" aria-selected="false" aria-controls="msd-result" id="msd-tab-3">The result</button>
+        </div>
+        <div class="panel" role="tabpanel" id="msd-problem" aria-labelledby="msd-tab-1">
+          <p>A trading and distribution company delivers to land sites. Lines of one order can come from different warehouses or vendors, travel with different drivers, and the shipping is agreed before the customer confirms.</p>
+        </div>
+        <div class="panel" role="tabpanel" id="msd-design" aria-labelledby="msd-tab-2">
+          <ul>
+            <li>A site on every sales order, limited to sites the customer owns or works on.</li>
+            <li>Each line sets its own warehouse or dropship vendor through the procurement values; the driver travels through stock rules, moves and purchase orders.</li>
+            <li>A shipping review on the quotation creates the deliveries and shipping RFQs before confirmation.</li>
+          </ul>
+        </div>
+        <div class="panel" role="tabpanel" id="msd-result" aria-labelledby="msd-tab-3">
+          <div class="stats">
+            <span class="chip">2 modules</span><span class="chip">0 core changes</span><span class="chip">Odoo 17</span>
+          </div>
+        </div>
+        <div class="links">
+          <a href="https://github.com/Bassel-Nubiaa/odoo-multi-site-delivery" rel="noopener" target="_blank">Multi-Site Delivery source code on GitHub</a>
+        </div>
+      </article>
+
+      <!-- Coming soon -->
+      <div class="soon">
+        <article class="reveal">
+          <span class="tag">Coming soon</span>
+          <h3>Odoo for travel and tourism</h3>
+          <p>An Odoo implementation for a travel and tourism services company.</p>
+        </article>
+        <article class="reveal">
+          <span class="tag">Coming soon</span>
+          <h3>Odoo for business services consulting</h3>
+          <p>Website, service queue and helpdesk in Odoo for a business services firm.</p>
+        </article>
+        <article class="reveal">
+          <span class="tag">Coming soon</span>
+          <h3>Odoo for childcare services</h3>
+          <p>Home baby care services and a daycare nursery, managed in Odoo for a childcare group.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== How I work ===== -->
+  <section class="work" id="work" aria-labelledby="work-title">
+    <div class="wrap">
+      <p class="kicker"><svg class="mark" style="color:var(--amber)" aria-hidden="true"><use href="#loop"/></svg>How I work</p>
+      <h2 id="work-title">A closed loop</h2>
+      <p class="lead" style="margin-top:14px">The feedback loop from control engineering, applied to Odoo projects: build one stage, measure it, correct what the measurement shows, and repeat until the result holds.</p>
+      <div class="loop">
+        <svg viewBox="0 0 320 320" role="group" aria-label="Build, measure, correct, repeat">
+          <circle cx="160" cy="160" r="112" fill="none" stroke="#27504E" stroke-width="3"/>
+          <g class="stage on" data-stage="0" tabindex="0" role="button" aria-label="Build"><circle cx="160" cy="48" r="40"/><text x="160" y="53" text-anchor="middle">Build</text></g>
+          <g class="stage" data-stage="1" tabindex="0" role="button" aria-label="Measure"><circle cx="272" cy="160" r="40"/><text x="272" y="165" text-anchor="middle">Measure</text></g>
+          <g class="stage" data-stage="2" tabindex="0" role="button" aria-label="Correct"><circle cx="160" cy="272" r="40"/><text x="160" y="277" text-anchor="middle">Correct</text></g>
+          <g class="stage" data-stage="3" tabindex="0" role="button" aria-label="Repeat"><circle cx="48" cy="160" r="40"/><text x="48" y="165" text-anchor="middle">Repeat</text></g>
+          <circle cx="160" cy="160" r="9" fill="#E9A23B"/>
+        </svg>
+        <ul class="stage-list" id="stageList">
+          <li><h3>Build</h3><p>One stage at a time. The invoice netting module was built in three: the netting journal, the popup, then the netting entry.</p></li>
+          <li><h3>Measure</h3><p>Automated tests for every rule, then a check in the browser. 50 tests guard the two Odoo 18 modules.</p></li>
+          <li><h3>Correct</h3><p>Fix what the measurement found. The tests showed generated orders in the wrong currency, so each order now takes a pricelist in its own currency.</p></li>
+          <li><h3>Repeat</h3><p>Nothing is committed until the tests pass again. The loop closes when the output holds.</p></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Closed Loop series ===== -->
+  <section aria-labelledby="series-title">
+    <div class="wrap">
+      <div class="series reveal">
+        <div>
+          <p class="kicker"><svg class="mark" style="color:var(--teal)" aria-hidden="true"><use href="#loop"/></svg>Closed Loop</p>
+          <h2 id="series-title">Odoo development, one module at a time</h2>
+          <p class="lead" style="margin-top:12px;margin-bottom:0">A LinkedIn video series where I rebuild real Odoo implementations as clean, tested modules, and explain the decisions and mistakes along the way.</p>
+        </div>
+        <a class="btn" style="color:var(--deep)" href="https://www.linkedin.com/in/bassel-nubiaa/recent-activity/all/" rel="noopener" target="_blank">Watch on LinkedIn</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Contact ===== -->
+  <section class="contact" id="contact" aria-labelledby="contact-title" style="padding-top:24px">
+    <div class="wrap">
+      <p class="kicker" style="justify-content:center">Contact</p>
+      <h2 id="contact-title">Let's build a system that runs itself</h2>
+      <p class="lead">Open to remote work and to relocation for Odoo consultant and developer roles.</p>
+      <div class="actions">
+        <a class="btn btn-amber" href="https://www.linkedin.com/in/bassel-nubiaa/" rel="me noopener" target="_blank">LinkedIn</a>
+        <a class="btn" href="https://github.com/Bassel-Nubiaa" rel="me noopener" target="_blank">GitHub</a>
+        <span id="emailSlot"><a class="btn" href="https://www.linkedin.com/in/bassel-nubiaa/" rel="noopener" target="_blank">Email via LinkedIn</a></span>
+      </div>
+      <p class="copy-link" id="copyLine" hidden>Using webmail? <button type="button" id="copyEmail">Copy email address</button></p>
+      <span class="copied" id="copied" aria-live="polite"></span>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Bassel Nubiaa · Systems that run themselves</span>
+    <svg class="mark" style="color:var(--teal)" aria-hidden="true"><use href="#loop"/></svg>
+  </div>
+</footer>
+
+<script>
+(() => {
+  "use strict";
+  document.body.classList.remove("no-js");
+  const $ = (id) => document.getElementById(id);
+  const fmt = (n) => Math.round(n).toLocaleString("en-US");
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* ---------- Headline typed like code in an editor ---------- */
+  const headline = document.querySelector(".headline");
+  if (!reduceMotion) {
+    const parts = [
+      { text: "I turn business processes into systems that", em: false, breakAfter: true },
+      { text: "run themselves", em: true },
+      { text: ".", em: false },
+    ];
+    const typed = document.createElement("span");
+    typed.className = "typed";
+    typed.setAttribute("aria-hidden", "true");
+    headline.append(typed);
+    headline.classList.add("typing");
+    let part = 0, chars = 0;
+    const show = (text, em) => (em ? "<em>" + text + "</em>" : text);
+    function render() {
+      let html = "";
+      for (let k = 0; k < part; k++) html += show(parts[k].text, parts[k].em) + (parts[k].breakAfter ? "<br>" : "");
+      if (part < parts.length) html += show(parts[part].text.slice(0, chars), parts[part].em);
+      typed.innerHTML = html + '<span class="caret"></span>';
+    }
+    function type() {
+      if (part >= parts.length) return;
+      chars++;
+      let delay = 45 + Math.random() * 45;
+      if (chars >= parts[part].text.length) { part++; chars = 0; delay = 380; }
+      render();
+      setTimeout(type, delay);
+    }
+    render();
+    setTimeout(type, 500);
+  }
+
+  /* ---------- Top bar after the hero ---------- */
+  const topbar = $("topbar");
+  const hero = document.querySelector(".hero");
+  new IntersectionObserver(([entry]) => topbar.classList.toggle("show", !entry.isIntersecting))
+    .observe(hero);
+
+  /* ---------- Reveal sections as they enter ---------- */
+  const revealer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) { entry.target.classList.add("in"); revealer.unobserve(entry.target); }
+    });
+  }, { threshold: 0.15 });
+  document.querySelectorAll(".reveal").forEach((el) => revealer.observe(el));
+
+  /* ---------- Small loop marks turn once when they come into view ---------- */
+  const marks = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) { entry.target.classList.add("turn"); marks.unobserve(entry.target); }
+    });
+  }, { threshold: 1 });
+  document.querySelectorAll(".kicker .mark, footer .mark").forEach((mark) => marks.observe(mark));
+
+  /* ---------- Scroll loop: draws with the page, closes at the end ---------- */
+  const loop = $("scrollLoop"), draw = $("loopDraw"), arrow = $("loopArrow");
+  const length = draw.getTotalLength();
+  draw.style.strokeDasharray = length;
+  function onScroll() {
+    const max = document.documentElement.scrollHeight - innerHeight;
+    const progress = max > 0 ? Math.min(scrollY / max, 1) : 1;
+    draw.style.strokeDashoffset = reduceMotion ? 0 : length * (1 - progress);
+    const done = progress > 0.98 || reduceMotion;
+    arrow.setAttribute("opacity", done ? 1 : 0);
+    loop.classList.toggle("closed", done);
+    loop.classList.toggle("show", scrollY > innerHeight * 0.6);
+  }
+  addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+
+  /* ---------- Calculator: manual steps vs the module ---------- */
+  const slider = $("customers");
+  function plural(n, one, many) { return n + " " + (n === 1 ? one : many); }
+  function updateCalc() {
+    const n = +slider.value;
+    $("customersOut").value = n;
+    $("manualCount").textContent = 2 * n + 2;
+    $("manualSteps").innerHTML =
+      "<li>" + plural(n, "sales order", "sales orders") + ", typed one by one</li>" +
+      "<li>" + plural(n, "delivery", "deliveries") + ", created and linked</li>" +
+      "<li>Receipt quantity corrected by hand</li>" +
+      "<li>Totals checked against the purchase</li>";
+    $("allocStep").textContent = "Allocate " + plural(n, "row", "rows") + " on the purchase order";
+    $("result").innerHTML = "";
+  }
+  slider.addEventListener("input", updateCalc);
+  $("generate").addEventListener("click", () => {
+    const n = +slider.value;
+    let html = "";
+    for (let i = 1; i <= n; i++) {
+      html += '<span style="animation-delay:' + (i * 60) + 'ms">Order ' + i + ' + dropship</span>';
+    }
+    $("result").innerHTML = html + "<p>Receipt reduced to the rest. Same result, one click.</p>";
+  });
+  updateCalc();
+
+  /* ---------- Project tabs ---------- */
+  document.querySelectorAll('[role="tablist"]').forEach((list) => {
+    const tabs = [...list.querySelectorAll('[role="tab"]')];
+    function select(tab) {
+      tabs.forEach((t) => {
+        const on = t === tab;
+        t.setAttribute("aria-selected", on);
+        t.tabIndex = on ? 0 : -1;
+        $(t.getAttribute("aria-controls")).hidden = !on;
+      });
+    }
+    tabs.forEach((tab, i) => {
+      tab.addEventListener("click", () => select(tab));
+      tab.addEventListener("keydown", (e) => {
+        const step = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
+        if (step) { const next = tabs[(i + step + tabs.length) % tabs.length]; select(next); next.focus(); }
+      });
+    });
+    select(tabs[0]);
+  });
+
+  /* ---------- Netting simulator: oldest bill first, like _allocate() ---------- */
+  const bills = [
+    { label: "1 October bill", amount: $("b1"), on: $("b1on") },
+    { label: "15 October bill", amount: $("b2"), on: $("b2on") },
+  ];
+  function updateNetting() {
+    let remaining = Math.max(0, +$("invoice").value || 0);
+    const allocations = [];
+    for (const bill of bills) {
+      const open = Math.max(0, +bill.amount.value || 0);
+      if (!bill.on.checked || remaining <= 0 || open <= 0) continue;
+      const amount = Math.min(remaining, open);
+      allocations.push({ label: bill.label, open, amount });
+      remaining -= amount;
+    }
+    const total = allocations.reduce((sum, a) => sum + a.amount, 0);
+    if (!total) {
+      $("entryRows").innerHTML = '<tr><td colspan="3">Nothing to net: tick a bill with an open amount.</td></tr>';
+      $("simStatus").textContent = "The invoice is posted without netting.";
+      return;
+    }
+    $("entryRows").innerHTML =
+      '<tr><td>Receivable · customer</td><td class="n"></td><td class="n">' + fmt(total) + "</td></tr>" +
+      allocations.map((a) => '<tr><td>Payable · ' + a.label + '</td><td class="n">' + fmt(a.amount) + '</td><td class="n"></td></tr>').join("");
+    const parts = allocations.map((a) => a.amount === a.open
+      ? "the " + a.label + " is settled in full"
+      : fmt(a.amount) + " of the " + a.label + " is settled and " + fmt(a.open - a.amount) + " stays open");
+    const left = Math.max(0, +$("invoice").value || 0) - total;
+    const sentence = parts.join("; ") + (left > 0 ? "; " + fmt(left) + " stays open on the invoice." : ".");
+    $("simStatus").textContent = sentence.charAt(0).toUpperCase() + sentence.slice(1);
+  }
+  ["invoice", "b1", "b2", "b1on", "b2on"].forEach((id) => $(id).addEventListener("input", updateNetting));
+  updateNetting();
+
+  /* ---------- How I work: highlight a stage ---------- */
+  const stages = [...document.querySelectorAll(".loop .stage")];
+  const items = [...$("stageList").children];
+  function showStage(i) {
+    stages.forEach((s, j) => s.classList.toggle("on", i === j));
+    items.forEach((item, j) => { item.style.opacity = i === j ? 1 : 0.45; });
+  }
+  stages.forEach((stage, i) => {
+    stage.addEventListener("click", () => showStage(i));
+    stage.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); showStage(i); } });
+  });
+  showStage(0);
+
+  /* ---------- Email: assembled here, never written whole in the page ---------- */
+  const address = ["bassel.nubiaa98", "gmail.com"].join("@");
+  $("emailSlot").innerHTML = '<a class="btn" href="mailto:' + address + '">Email</a>';
+  $("copyLine").hidden = false;
+  $("copyEmail").addEventListener("click", async () => {
+    try { await navigator.clipboard.writeText(address); $("copied").textContent = "Copied: " + address; }
+    catch { $("copied").textContent = address; }
+  });
+})();
+</script>
+</body>
+</html>
