@@ -42,7 +42,8 @@
     ],
     "knowsAbout": [
       "Odoo", "Odoo implementation", "Odoo development", "Odoo 17", "Odoo 18",
-      "Python", "ERP", "Project costing", "Analytic accounting", "Inventory", "Dropshipping"
+      "Python", "ERP", "Project costing", "Analytic accounting", "Inventory", "Dropshipping",
+      "Odoo accounting", "VAT on margin", "Statement of account"
     ]
   }
 }
@@ -336,7 +337,7 @@ footer .wrap { display: flex; justify-content: space-between; align-items: cente
         <div class="facts reveal">
           <div class="fact"><b>16</b><span>Odoo implementations, functional and technical</span></div>
           <div class="fact"><b>4</b><span>countries: UAE, Kuwait, Iraq and Congo</span></div>
-          <div class="fact"><b>50</b><span>automated tests in my public Odoo 18 modules</span></div>
+<div class="fact"><b>141</b><span>automated tests in my public Odoo 18 modules</span></div>
         </div>
       </div>
     </div>
@@ -487,14 +488,83 @@ footer .wrap { display: flex; justify-content: space-between; align-items: cente
           <a href="https://github.com/Bassel-Nubiaa/odoo-multi-site-delivery" rel="noopener" target="_blank">Multi-Site Delivery source code on GitHub</a>
         </div>
       </article>
+      <!-- Travel Services -->
+      <article class="project reveal" aria-labelledby="travel-title">
+        <div class="project-head">
+          <h3 id="travel-title">Travel Services: an Odoo 18 module for service applications, VAT on margin and partner balances</h3>
+          <span class="tag">Odoo 18 · Community &amp; Enterprise</span>
+        </div>
+        <div class="tabs" role="tablist" aria-label="Travel Services details">
+          <button role="tab" aria-selected="true" aria-controls="travel-problem" id="travel-tab-1">The problem</button>
+          <button role="tab" aria-selected="false" aria-controls="travel-design" id="travel-tab-2">The design</button>
+          <button role="tab" aria-selected="false" aria-controls="travel-result" id="travel-tab-3">The result</button>
+        </div>
+        <div class="panel" role="tabpanel" id="travel-problem" aria-labelledby="travel-tab-1">
+          <p>A travel and tourism services company in the UAE sells visas, tickets, hotels and transfers bought from other agencies. VAT is due on the margin, not the full price, and clients and vendors keep money on account that every agent needs to see before pricing.</p>
+        </div>
+        <div class="panel" role="tabpanel" id="travel-design" aria-labelledby="travel-tab-2">
+          <ul>
+            <li>One application per client, one line per service; stages lock prices after New and need every line Done before orders are created.</li>
+            <li>VAT on margin goes through Odoo 18's own tax engine with <code>manual_tax_amounts</code>, so orders, invoices and the VAT report agree.</li>
+            <li>Every counted journal item stores the partner's running balance, shown as Dr or Cr, with a printed statement of account per period and currency.</li>
+          </ul>
+        </div>
+        <div class="panel" role="tabpanel" id="travel-result" aria-labelledby="travel-tab-3">
+          <div class="stats">
+            <span class="chip">1 module</span><span class="chip">91 automated tests</span><span class="chip">0 core changes</span>
+          </div>
+        </div>
 
+        <!-- VAT on margin calculator: same rule as the module's _travel_apply_margin() -->
+        <div class="sim" aria-labelledby="vat-title">
+          <h4 id="vat-title">Try VAT on margin</h4>
+          <div class="sim-grid">
+            <div>
+              <div class="field"><label for="vatPrice">Sales price</label><input type="number" id="vatPrice" value="1200" min="0" step="10"></div>
+              <div class="field"><label for="vatCost">Cost from the vendor</label><input type="number" id="vatCost" value="900" min="0" step="10"></div>
+              <p class="status" id="vatStatus" aria-live="polite">VAT is 15.00 on a margin of 300.00, not 60.00 on the full price.</p>
+            </div>
+            <div>
+              <table class="entry" aria-describedby="vat-title">
+                <thead><tr><th>Invoice line</th><th></th><th>Amount</th></tr></thead>
+                <tbody id="vatRows">
+                  <tr><td>Untaxed amount</td><td></td><td class="n">1,200.00</td></tr>
+                  <tr><td>Margin: the tax base</td><td></td><td class="n">300.00</td></tr>
+                  <tr><td>VAT 5% on margin</td><td></td><td class="n">15.00</td></tr>
+                  <tr><td>Total</td><td></td><td class="n">1,215.00</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <details>
+            <summary>Show the Python</summary>
+<pre><code><span class="k">def</span> _travel_apply_margin(self, base_line, unit_cost):
+    <span class="s">"""Make the margin the base and the taxed amount of margin taxes."""</span>
+    margin_taxes = base_line[<span class="s">"tax_ids"</span>].filtered(<span class="s">"travel_margin_tax"</span>)
+    <span class="k">if not</span> margin_taxes <span class="k">or</span> base_line[<span class="s">"special_type"</span>]:
+        <span class="k">return</span> base_line
+    quantity = base_line[<span class="s">"quantity"</span>]
+    sale_amount = base_line[<span class="s">"price_unit"</span>] * (1 - base_line[<span class="s">"discount"</span>] / 100.0) * quantity
+    margin = max(sale_amount - unit_cost * quantity, 0.0)
+    manual_tax_amounts = dict(base_line[<span class="s">"manual_tax_amounts"</span>] <span class="k">or</span> {})
+    <span class="k">for</span> tax <span class="k">in</span> margin_taxes:
+        manual_tax_amounts[str(tax.id)] = {
+            <span class="s">"base_amount_currency"</span>: margin,
+            <span class="s">"tax_amount_currency"</span>: margin * tax.amount / 100.0,
+        }
+    base_line[<span class="s">"manual_tax_amounts"</span>] = manual_tax_amounts
+    base_line[<span class="s">"travel_untaxed_currency"</span>] = sale_amount
+    <span class="k">return</span> base_line</code></pre>
+          </details>
+        </div>
+
+        <div class="links">
+          <a href="https://github.com/Bassel-Nubiaa/odoo-travel-services" rel="noopener" target="_blank">Travel Services source code on GitHub</a>
+          <a href="https://www.linkedin.com/in/bassel-nubiaa/recent-activity/all/" rel="noopener" target="_blank">Closed Loop episodes on LinkedIn</a>
+        </div>
+      </article>
       <!-- Coming soon -->
       <div class="soon">
-        <article class="reveal">
-          <span class="tag">Coming soon</span>
-          <h3>Odoo for travel and tourism</h3>
-          <p>An Odoo implementation for a travel and tourism services company.</p>
-        </article>
         <article class="reveal">
           <span class="tag">Coming soon</span>
           <h3>Odoo for business services consulting</h3>
@@ -526,7 +596,7 @@ footer .wrap { display: flex; justify-content: space-between; align-items: cente
         </svg>
         <ul class="stage-list" id="stageList">
           <li><h3>Build</h3><p>One stage at a time. The invoice netting module was built in three: the netting journal, the popup, then the netting entry.</p></li>
-          <li><h3>Measure</h3><p>Automated tests for every rule, then a check in the browser. 50 tests guard the two Odoo 18 modules.</p></li>
+          <li><h3>Measure</h3><p>Automated tests for every rule, then a check in the browser. 141 tests guard the three Odoo 18 modules.</p></li>
           <li><h3>Correct</h3><p>Fix what the measurement found. The tests showed generated orders in the wrong currency, so each order now takes a pricelist in its own currency.</p></li>
           <li><h3>Repeat</h3><p>Nothing is committed until the tests pass again. The loop closes when the output holds.</p></li>
         </ul>
@@ -731,6 +801,25 @@ footer .wrap { display: flex; justify-content: space-between; align-items: cente
   }
   ["invoice", "b1", "b2", "b1on", "b2on"].forEach((id) => $(id).addEventListener("input", updateNetting));
   updateNetting();
+
+  /* ---------- VAT on margin calculator: like _travel_apply_margin() ---------- */
+  const fmt2 = (n) => n.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  function updateVat() {
+    const price = Math.max(0, +$("vatPrice").value || 0);
+    const cost = Math.max(0, +$("vatCost").value || 0);
+    const margin = Math.max(price - cost, 0);
+    const vat = Math.round(margin * 5) / 100;
+    $("vatRows").innerHTML =
+      '<tr><td>Untaxed amount</td><td></td><td class="n">' + fmt2(price) + "</td></tr>" +
+      '<tr><td>Margin: the tax base</td><td></td><td class="n">' + fmt2(margin) + "</td></tr>" +
+      '<tr><td>VAT 5% on margin</td><td></td><td class="n">' + fmt2(vat) + "</td></tr>" +
+      '<tr><td>Total</td><td></td><td class="n">' + fmt2(price + vat) + "</td></tr>";
+    $("vatStatus").textContent = margin > 0
+      ? "VAT is " + fmt2(vat) + " on a margin of " + fmt2(margin) + ", not " + fmt2(Math.round(price * 5) / 100) + " on the full price."
+      : "Sold at or below cost: no margin, so no VAT.";
+  }
+  ["vatPrice", "vatCost"].forEach((id) => $(id).addEventListener("input", updateVat));
+  updateVat();
 
   /* ---------- How I work: highlight a stage ---------- */
   const stages = [...document.querySelectorAll(".loop .stage")];
